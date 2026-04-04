@@ -1,8 +1,6 @@
-
 locals {
-  function_app_name = "funcapp-${random_string.suffix.result}"
+  function_app_name = "funcapp-${var.suffix}"
 }
-
 
 resource "azurerm_service_plan" "linux_function_app" {
   name                = "${local.function_app_name}-plan"

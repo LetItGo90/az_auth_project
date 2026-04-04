@@ -11,7 +11,6 @@ resource "azurerm_key_vault" "vault" {
   rbac_authorization_enabled  = true
 
   sku_name = "standard"
-
 }
 
 resource "azurerm_key_vault_secret" "vaultsecret" {

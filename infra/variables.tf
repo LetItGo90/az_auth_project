@@ -11,3 +11,8 @@ variable "enable_eventgrid_subscription" {
 variable "subscription_id" {
   type = string
 }
+
+variable "suffix" {
+  type    = string
+  default = "XdcFUXF9"
+}

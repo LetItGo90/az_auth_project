@@ -1,7 +1,7 @@
 resource "azurerm_user_assigned_identity" "rotation" {
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  name                = "identity-${random_string.suffix.result}"
+  name                = "identity-${var.suffix}"
 }
 
 resource "azurerm_role_assignment" "key_vault_secret_officer" {
@@ -20,12 +20,6 @@ resource "azurerm_role_assignment" "key_vault_administrator" {
   scope                = azurerm_key_vault.vault.id
   role_definition_name = "Key Vault Administrator"
   principal_id         = data.azurerm_client_config.current.object_id
-}
-
-
-resource "random_string" "suffix" {
-  length  = 8
-  special = false
 }
 
 resource "time_sleep" "wait_for_rbac" {
