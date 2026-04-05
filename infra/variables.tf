@@ -16,3 +16,8 @@ variable "suffix" {
   type    = string
   default = "XdcFUXF9"
 }
+
+variable "alert_email" {
+  description = "Email for rotation failure alerts"
+  type        = string
+}

@@ -16,13 +16,13 @@ resource "azurerm_role_assignment" "storage_key_operator" {
   principal_id         = azurerm_user_assigned_identity.rotation.principal_id
 }
 
-resource "azurerm_role_assignment" "key_vault_administrator" {
+resource "azurerm_role_assignment" "terraform_kv_secrets" {
   scope                = azurerm_key_vault.vault.id
-  role_definition_name = "Key Vault Administrator"
+  role_definition_name = "Key Vault Secrets Officer"
   principal_id         = data.azurerm_client_config.current.object_id
 }
 
 resource "time_sleep" "wait_for_rbac" {
-  depends_on      = [azurerm_role_assignment.key_vault_administrator]
+  depends_on      = [azurerm_role_assignment.terraform_kv_secrets]
   create_duration = "60s"
 }
